@@ -9,7 +9,8 @@
 
 <main>
 	<!-- Tab bar — ADR-001 §3d: "Tonight" is suggestion-first home screen default -->
-	<nav class="tab-bar" role="tablist" aria-label="App navigation">
+	<!-- Using <div role="tablist"> — ARIA tablist is not a native HTML role; <nav> would conflict -->
+	<div class="tab-bar" role="tablist" aria-label="App navigation">
 		<button
 			role="tab"
 			aria-selected={activeTab === 'tonight'}
@@ -32,10 +33,11 @@
 		>
 			Library
 		</button>
-	</nav>
+	</div>
 
 	<!-- Tonight panel — suggestion-first per ADR-001 §3d -->
-	<section
+	<!-- Using <div role="tabpanel"> — tabpanel is a widget role, not a landmark; <section> would conflict -->
+	<div
 		id="panel-tonight"
 		role="tabpanel"
 		aria-labelledby="tab-tonight"
@@ -46,10 +48,10 @@
 		<p class="panel__placeholder">
 			Recipe suggestions will appear here once your vault has recipes and cook history.
 		</p>
-	</section>
+	</div>
 
 	<!-- Library panel — browseable recipe collection -->
-	<section
+	<div
 		id="panel-library"
 		role="tabpanel"
 		aria-labelledby="tab-library"
@@ -58,7 +60,7 @@
 	>
 		<h1 class="panel__heading">Library</h1>
 		<p class="panel__placeholder">Your saved recipes will appear here.</p>
-	</section>
+	</div>
 </main>
 
 <style>
